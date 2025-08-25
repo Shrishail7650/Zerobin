@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ZeroBin • Donate</title>
+  <link rel="stylesheet" href="assets/style.css"/>
+</head>
+<body>
+  <header>
+    <h1>ZeroBin</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="list.html">Find Donations</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Donate Items</h2>
+      <form id="donationForm">
+        <label>Category
+          <select id="category" required>
+            <option value="">Select</option>
+            <option>Food</option>
+            <option>Clothes</option>
+            <option>Groceries</option>
+            <option>Books</option> <!-- ✅ Added Books -->
+          </select>
+        </label>
+
+        <label>Title
+          <input id="title" placeholder="e.g., Veg biryani / Winter jackets" required/>
+        </label>
+
+        <label>Description
+          <textarea id="description" placeholder="Any details..."></textarea>
+        </label>
+
+        <label>Quantity
+          <input id="quantity" placeholder="e.g., 10 plates / 5 bags"/>
+        </label>
+
+        <label>Pickup Location
+          <input id="location" placeholder="Area, City" required/>
+        </label>
+
+        <label>Contact
+          <!-- ✅ Restrict to 10 digits only -->
+          <input id="contact" type="tel" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit phone number" required/>
+        </label>
+
+        <label>Donor Name (optional)
+          <input id="donorName" placeholder="Your name"/>
+        </label>
+
+        <label>Expires At (for Food)
+          <input id="expiresAt" type="datetime-local"/>
+        </label>
+
+        <button class="btn" type="submit">Submit Donation</button>
+      </form>
+      <p id="msg"></p>
+    </section>
+  </main>
+
+  <footer>
+    <small>© 2025 ZeroBin (College Project)</small>
+  </footer>
+
+  <script src="assets/app.js"></script>
+  <script src="assets/donate.js"></script>
+</body>
+</html>

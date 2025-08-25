@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ZeroBin • Available Donations</title>
+  <link rel="stylesheet" href="assets/style.css"/>
+</head>
+<body>
+  <header>
+    <h1>ZeroBin</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="donate.html">Donate</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Available Donations</h2>
+
+      <div class="filters">
+        <select id="fCategory">
+          <option value="">All Categories</option>
+          <option>Food</option>
+          <option>Clothes</option>
+          <option>Groceries</option>
+        </select>
+        <select id="fStatus">
+          <option value="">Any Status</option>
+          <option value="available">Available</option>
+          <option value="claimed">Claimed</option>
+        </select>
+        <input id="fQuery" placeholder="Search text..." />
+        <button class="btn" id="applyFilters">Apply</button>
+      </div>
+
+      <ul id="list" class="cards"></ul>
+      <p id="empty" class="muted" style="display:none">No donations found.</p>
+    </section>
+  </main>
+
+  <footer>
+    <small>© 2025 ZeroBin (College Project)</small>
+  </footer>
+
+  <script src="assets/app.js"></script>
+  <script src="assets/list.js"></script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ZeroBin • Home</title>
+  <link rel="stylesheet" href="assets/style.css"/>
+  <style>
+    /* Reset & Fonts */
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: #f8fafc;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: rgba(255,255,255,0.95);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      color: #0f766e;
+    }
+
+    nav a, nav button {
+      margin-left: 1rem;
+      text-decoration: none;
+      color: #0f172a;
+      font-weight: 500;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    nav a:hover, nav button:hover {
+      color: #0f766e;
+    }
+
+    /* Hero section */
+    .hero {
+      background: url('https://images.unsplash.com/photo-1606788075761-9b6ef1d5b186?auto=format&fit=crop&w=1600&q=80') no-repeat center/cover;
+      color: white;
+      text-align: center;
+      padding: 6rem 2rem;
+      position: relative;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      top:0; left:0; right:0; bottom:0;
+      background: rgba(0,0,0,0.55);
+    }
+    .hero h2, .hero p, .cta {
+      position: relative;
+      z-index: 1;
+    }
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .cta {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1rem;
+      background: #0f766e;
+      color: white;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .btn:hover { background: #115e59; }
+    .btn.outline {
+      background: transparent;
+      border: 2px solid white;
+      color: white;
+    }
+    .btn.outline:hover {
+      background: white;
+      color: #0f766e;
+    }
+
+    /* Features section */
+    .features {
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+    .features h3 {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      color: #0f766e;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      max-width: 1000px;
+      margin: auto;
+    }
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      overflow: hidden;
+      transition: 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    }
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    .card h4 {
+      padding: 1rem;
+      font-size: 1.2rem;
+      color: #0f172a;
+    }
+    .card p {
+      padding: 0 1rem 1.5rem;
+      color: #475569;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #0f172a;
+      color: #f1f5f9;
+      margin-top: 3rem;
+    }
+
+    /* Dialog */
+    dialog {
+      border: none;
+      border-radius: 10px;
+      padding: 1.5rem;
+      max-width: 400px;
+    }
+    dialog h3 { margin-bottom: 1rem; }
+    dialog input {
+      width: 100%;
+      padding: 0.5rem;
+      margin-bottom: 1rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    dialog button {
+      padding: 0.5rem 1rem;
+      margin: 0.5rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    dialog button[value="cancel"] { background: #e2e8f0; }
+    dialog #saveApi { background: #0f766e; color: white; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ZeroBin</h1>
+    <nav>
+      <a href="donate.html">Donate</a>
+      <a href="list.html">Find Donations</a>
+      <button id="apiBtn" title="Set API URL">API ▾</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Reduce Waste. Share Resources.</h2>
+      <p>Connect donors with NGOs and people in need — food, clothes, and groceries.</p>
+      <div class="cta">
+        <a class="btn" href="donate.html">I want to donate</a>
+        <a class="btn outline" href="list.html">I need items</a>
+      </div>
+    </section>
+
+    <section class="features">
+      <h3>Why Choose ZeroBin?</h3>
+      <div class="feature-grid">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=800&q=80" alt="Food donation">
+          <h4>Food Sharing</h4>
+          <p>Distribute surplus food to NGOs and families, ensuring no meal goes to waste.</p>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1554568218-0f1715e72254?auto=format&fit=crop&w=800&q=80" alt="Clothes donation">
+          <h4>Clothes & Essentials</h4>
+          <p>Donate clothes and daily-use items to help those in need live with dignity.</p>
+        </div>
+        <div class="card">
+  	<img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 	alt="Community help">
+  	<h4>Community Support</h4>
+ 	 <p>Build a culture of giving, where every contribution creates a positive impact.</p>
+	</div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small>© 2025 ZeroBin (College Project)</small>
+  </footer>
+
+  <dialog id="apiDialog">
+    <form method="dialog">
+      <h3>API Base URL</h3>
+      <input id="apiInput" type="text" placeholder="http://localhost:5000" />
+      <menu>
+        <button value="cancel">Cancel</button>
+        <button id="saveApi" value="default">Save</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

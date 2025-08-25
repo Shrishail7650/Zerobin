@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ZeroBin • Register</title>
+  <link rel="stylesheet" href="assets/style.css"/>
+  <style>
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #96e6a1 0%, #d4fc79 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .register-card {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+      width: 100%;
+      max-width: 450px;
+      text-align: center;
+    }
+
+    .register-card h2 {
+      margin-bottom: 1.5rem;
+      color: #0f766e;
+    }
+
+    .register-card label {
+      display: block;
+      margin: 0.8rem 0 0.3rem;
+      text-align: left;
+      font-weight: 500;
+    }
+
+    .register-card input, .register-card select {
+      width: 100%;
+      padding: 0.7rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 0.8rem;
+      border: none;
+      border-radius: 8px;
+      background: #0f766e;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: #115e59;
+    }
+
+    .extra-links {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .extra-links a {
+      color: #0f766e;
+      text-decoration: none;
+    }
+    .extra-links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="register-card">
+    <h2>Create Account</h2>
+    <form id="registerForm">
+      <label>Full Name</label>
+      <input type="text" id="name" placeholder="Your full name" required />
+
+      <label>Email</label>
+      <input type="email" id="email" placeholder="you@example.com" required />
+
+      <label>Password</label>
+      <input type="password" id="password" placeholder="Minimum 6 characters" required minlength="6" />
+
+      <label>Confirm Password</label>
+      <input type="password" id="confirmPassword" placeholder="Re-enter password" required minlength="6" />
+
+      <label>Role</label>
+      <select id="role" required>
+        <option value="">Select Role</option>
+        <option value="donor">Donor</option>
+        <option value="ngo">NGO</option>
+      </select>
+
+      <button class="btn" type="submit">Register</button>
+    </form>
+    <div class="extra-links">
+      <p>Already have an account? <a href="login.html">Login</a></p>
+    </div>
+    <p id="registerMsg"></p>
+  </div>
+
+  <script src="assets/app.js"></script>
+  <script src="assets/register.js"></script>
+</body>
+</html>
